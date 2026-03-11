@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Use a rich, deep purple-indigo radial gradient */
+  background: radial-gradient(circle at center, #3c0c73 0%, #1f0545 40%, #110129 100%);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1000px;
+  padding: 2rem;
+  gap: 3rem;
+  /* Space between header, cards, and footer */
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo-wrapper {
+  width: 200px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(23, 240, 255, 0.3));
+  /* Slight cyan glow for logo */
+}
+
+.main-prompt {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #f0f0f0;
+}
+
+/* --- Cards Section --- */
+.cards-container {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.role-card {
+  background: rgba(43, 14, 94, 0.4);
+  /* Glassmorphic deep purple */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(135, 45, 230, 0.5);
+  /* Glowing purple border */
+  border-radius: 12px;
+  width: 200px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(100, 20, 200, 0.2);
+  /* For button elements, clear default styles */
+  color: inherit;
+  font-family: inherit;
+  outline: none;
+}
+
+.role-card:hover {
+  border-color: rgba(200, 80, 255, 0.8);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(130, 30, 230, 0.4);
+}
+
+.role-card:active {
+  transform: translateY(0);
+}
+
+.icon-wrapper {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card-icon {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: #a09eb5;
+  font-weight: 400;
+}
+
+/* --- Footer --- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  font-size: 1rem;
+  color: #e0e0e0;
+}
+
+.policy-text {
+  font-weight: 400;
+}
+
+.pink-link {
+  color: #d112d1;
+  /* The vibrant magenta color from the UI */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-weight: 500;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.pink-link:hover {
+  color: #ff33ff;
+  text-shadow: 0 0 8px rgba(255, 51, 255, 0.5);
+}
+
+.language-selection {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.lang-text {
+  color: #c0c0c0;
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 600px) {
+  .cards-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .role-card {
+    width: 240px;
+    height: 200px;
+  }
+}
+
+/* --- SignUp Page --- */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem 0;
+  /* Adding top/bottom padding ensures it's scrollable and doesn't touch the edges */
+  box-sizing: border-box;
+}
+
+.signup-card {
+  background: #2b1154;
+  border-radius: 12px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 480px;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(135, 45, 230, 0.3);
+  margin: 1rem auto;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 1.5rem;
+    min-height: auto;
+    width: 95%;
+  }
+
+  .signup-title {
+    font-size: 1.4rem;
+  }
+
+  .signup-logo-wrapper {
+    width: 100px;
+    height: 40px;
+  }
+}
+
+.signup-logo-wrapper {
+  width: 130px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.signup-logo-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(23, 240, 255, 0.3));
+}
+
+.signup-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.signup-subtitle {
+  font-size: 0.8rem;
+  color: #a09eb5;
+  margin-bottom: 1rem;
+  /* Decreased margin */
+}
+
+.google-btn {
+  background: #d112d1;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  padding: 0.65rem;
+  /* Decreased Google btn padding */
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.google-btn:hover {
+  background: #ff33ff;
+  transform: translateY(-2px);
+}
+
+.google-btn:active {
+  transform: translateY(0);
+}
+
+.divider {
+  width: 100%;
+  text-align: center;
+  margin: 1rem 0;
+  /* Reduced to pull content closer */
+  color: #a09eb5;
+  font-size: 0.8rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  background: #151d45;
+  /* Dark navy/blue matching the image */
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  margin-bottom: 0.6rem;
+  /* Decreased input spacing */
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.input-group:focus-within {
+  border: 1px solid #d112d1;
+  box-shadow: 0 0 8px rgba(209, 18, 209, 0.3);
+}
+
+.input-icon {
+  color: #a09eb5;
+  flex-shrink: 0;
+}
+
+.input-group input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.5rem;
+  /* Decreased input padding */
+  width: 100%;
+  outline: none;
+}
+
+.input-group input::placeholder {
+  color: #6a6f91;
+  /* Muted text for placeholders */
+}
+
+.password-hint {
+  font-size: 0.7rem;
+  color: #a09eb5;
+  margin-top: -0.2rem;
+  margin-bottom: 0.6rem;
+  /* Decreased margin */
+  margin-left: 0.25rem;
+  text-align: left;
+}
+
+.submit-btn {
+  background: #d112d1;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  padding: 0.65rem;
+  /* Decreased padding */
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 0.25rem;
+}
+
+.submit-btn:hover {
+  background: #ff33ff;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.login-link-text {
+  margin-top: 1rem;
+  /* Decreased top margin */
+  font-size: 0.8rem;
+  color: #a09eb5;
+}
+
+/* --- Login Page specific styles --- */
+.form-label {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: #e0e0e0;
+  margin-bottom: 0.25rem;
+  margin-left: 0.1rem;
+}
+
+.forgot-password {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: #d112d1;
+  margin-top: -0.2rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #ff33ff;
+}
